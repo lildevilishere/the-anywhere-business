@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Anywhere Business | 100 Real Businesses You Can Run From Anywhere</title>
+
+  <meta name="description" content="Discover 100 real businesses you can build and run from anywhere in the world. The Anywhere Business — coming 2027.">
+
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #111d36;
+      --text: #202b3d;
+      --muted: #667080;
+      --yellow: #f5c43d;
+      --light: #f6f7f8;
+      --aqua: #edf7f6;
+      --white: #ffffff;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 660px;
+      height: 82vh;
+      max-height: 820px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 70px 24px;
+      background-image:
+        linear-gradient(
+          rgba(5, 24, 42, 0.28),
+          rgba(5, 24, 42, 0.40)
+        ),
+        url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=90');
+      background-position: center;
+      background-size: cover;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 950px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .coming-soon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 26px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .coming-soon::before,
+    .coming-soon::after {
+      content: "";
+      width: 48px;
+      height: 2px;
+      background: var(--yellow);
+    }
+
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-family: 'Manrope', sans-serif;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+
+    /* EMAIL FORM */
+
+    .signup-form {
+      width: 100%;
+      max-width: 510px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      background: white;
+      border-radius: 9px;
+      padding: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    .signup-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--navy);
+      background: white;
+    }
+
+    .signup-form input::placeholder {
+      color: #78808c;
+    }
+
+    .signup-form button {
+      border: none;
+      border-radius: 8px;
+      padding: 13px 20px;
+      background: var(--yellow);
+      color: #172238;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .signup-form button:hover {
+      background: #ffd75e;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* INTRODUCTION */
+
+    .intro {
+      padding: 82px 24px;
+      background: white;
+    }
+
+    .intro-inner {
+      max-width: 1080px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .intro-heading {
+      padding-right: 35px;
+      border-right: 1px solid #d7dce1;
+    }
+
+    .intro-heading h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(29px, 3.5vw, 42px);
+      line-height: 1.22;
+      font-weight: 400;
+      color: var(--navy);
+    }
+
+    .yellow-line {
+      width: 55px;
+      height: 2px;
+      background: var(--yellow);
+      margin-top: 22px;
+    }
+
+    .intro-copy {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #313b4c;
+    }
+
+    /* FEATURE SECTION */
+
+    .features {
+      padding: 65px 24px;
+      background: #f7f8f8;
+    }
+
+    .feature-grid {
+      max-width: var(--max-width);
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+      padding: 15px 35px;
+      text-align: center;
+    }
+
+    .feature + .feature {
+      border-left: 1px solid #d6dbe0;
+    }
+
+    .feature-icon {
+      height: 43px;
+      margin-bottom: 17px;
+      color: var(--navy);
+    }
+
+    .feature-icon svg {
+      width: 39px;
+      height: 39px;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      color: var(--navy);
+    }
+
+    .feature p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #4e5969;
+    }
+
+    /* AUTHOR */
+
+    .author {
+      padding: 75px 24px;
+      background: white;
+    }
+
+    .author-inner {
+      max-width: 1080px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .author-photo {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      object-position: center 35%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .author-copy .yellow-line {
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .author-copy h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .author-intro {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .author-copy p {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+      color: #3f4a5b;
+    }
+
+    /* FINAL SIGNUP */
+
+    .final-cta {
+      position: relative;
+      padding: 85px 24px;
+      text-align: center;
+      color: white;
+      background-image:
+        linear-gradient(
+          rgba(8, 26, 46, 0.38),
+          rgba(8, 26, 46, 0.42)
+        ),
+        url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=85');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .final-cta h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(27px, 4vw, 43px);
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .final-cta p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 24px;
+      text-align: center;
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .footer-brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .footer-brand::before,
+    .footer-brand::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: #929aa4;
+    }
+
+    .footer-copyright {
+      margin-top: 9px;
+      font-size: 11px;
+      color: #8b929c;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 650px;
+        height: auto;
+        padding: 95px 20px;
+        background-position: center;
+      }
+
+      .coming-soon {
+        font-size: 11px;
+        letter-spacing: 3px;
+        gap: 14px;
+      }
+
+      .coming-soon::before,
+      .coming-soon::after {
+        width: 30px;
+      }
+
+      .hero h1 {
+        font-size: clamp(37px, 9vw, 58px);
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .hero-tagline {
+        font-size: 16px;
+      }
+
+      .signup-form {
+        max-width: 440px;
+      }
+
+      .signup-form input {
+        padding: 13px 11px;
+        font-size: 12px;
+      }
+
+      .signup-form button {
+        padding: 12px 13px;
+        font-size: 12px;
+      }
+
+      .intro {
+        padding: 60px 24px;
+      }
+
+      .intro-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .intro-heading {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .intro-copy {
+        font-size: 14px;
+      }
+
+      .features {
+        padding: 45px 24px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        padding: 28px 12px;
+      }
+
+      .feature + .feature {
+        border-left: none;
+        border-top: 1px solid #d6dbe0;
+      }
+
+      .author {
+        padding: 55px 24px;
+      }
+
+      .author-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .author-photo {
+        max-width: 340px;
+        margin: auto;
+      }
+
+      .author-copy h2 {
+        font-size: 31px;
+      }
+
+      .final-cta {
+        padding: 65px 20px;
+      }
+
+      .final-cta p {
+        font-size: 14px;
+      }
+
+      .footer-brand {
+        font-size: 10px;
+        letter-spacing: 2px;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .signup-form {
+        flex-direction: column;
+        gap: 4px;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .signup-form input {
+        min-height: 48px;
+        border-radius: 7px;
+        background: white;
+      }
+
+      .signup-form button {
+        min-height: 47px;
+      }
+
+      .hero {
+        min-height: 690px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="coming-soon">Coming 2027</div>
+
+      <h1>
+        <span>The Anywhere</span>
+        <span>Business</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        100 Real Businesses You Can Run From Anywhere in the World
+      </p>
+
+      <p class="hero-tagline">
+        Real People. Real Businesses. Real Income.
+      </p>
+
+      <form class="signup-form" action="https://formsubmit.co/YOUR_EMAIL_ADDRESS" method="POST">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email address"
+          aria-label="Your email address"
+          required
+        >
+
+        <input type="hidden" name="_subject" value="New Anywhere Business Launch Signup">
+        <input type="hidden" name="_captcha" value="true">
+
+        <button type="submit">Get Launch Updates&nbsp; →</button>
+      </form>
+
+      <p class="form-note">
+        Be the first to get book updates, business ideas and launch news. No spam.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="intro">
+    <div class="intro-inner">
+
+      <div class="intro-heading">
+        <h2>
+          A Practical Guide to Building Freedom Through Business
+        </h2>
+        <div class="yellow-line"></div>
+      </div>
+
+      <div class="intro-copy">
+        The Anywhere Business explores 100 real business opportunities
+        for people who want more control over their time, their income
+        and where they call home — whether that's working online,
+        running a business overseas or creating a new life somewhere
+        else in the world.
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FEATURES -->
+
+  <section class="features">
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 3 L37 12 L20 21 L3 12 Z"></path>
+            <path d="M3 20 L20 29 L37 20"></path>
+            <path d="M3 28 L20 37 L37 28"></path>
+          </svg>
+        </div>
+
+        <h3>100 Business Ideas</h3>
+
+        <p>
+          A wide range of opportunities across online,
+          location-independent and overseas businesses.
+        </p>
+      </div>
+
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="12" r="6"></circle>
+            <circle cx="8" cy="16" r="4"></circle>
+            <circle cx="32" cy="16" r="4"></circle>
+            <path d="M9 34 C9 25 14 21 20 21 C26 21 31 25 31 34"></path>
+            <path d="M1 31 C1 25 4 22 9 22"></path>
+            <path d="M39 31 C39 25 36 22 31 22"></path>
+          </svg>
+        </div>
+
+        <h3>Real-World Examples</h3>
+
+        <p>
+          Case studies and insights from entrepreneurs
+          building income around the world.
+        </p>
+      </div>
+
+
+      <div class="feature">
+        <div class="feature-icon">
+          <svg viewBox="0 0 40 40">
+            <rect x="3" y="5" width="34" height="24" rx="2"></rect>
+            <path d="M1 34 H39"></path>
+            <path d="M15 34 L17 29 H23 L25 34"></path>
+          </svg>
+        </div>
+
+        <h3>The New Age of Business</h3>
+
+        <p>
+          How technology, automation and AI are creating
+          new opportunities for independent entrepreneurs.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT THE AUTHOR -->
+
+  <section class="author">
+    <div class="author-inner">
+
+      <img
+        class="author-photo"
+        src="assets/stephen-sharp.jpg"
+        alt="Stephen Sharp, author of The Anywhere Business"
+      >
+
+      <div class="author-copy">
+
+        <div class="section-label">About the Author</div>
+
+        <div class="yellow-line"></div>
+
+        <h2>Stephen Sharp</h2>
+
+        <div class="author-intro">
+          Entrepreneur, business builder and long-time overseas resident.
+        </div>
+
+        <p>
+          After studying business at the University of Washington,
+          I built and operated multiple online businesses while living
+          in Thailand for more than a decade. One of those ventures
+          was featured in <em>The Wall Street Journal</em>.
+        </p>
+
+        <p>
+          I created The Anywhere Business to share real-world
+          opportunities and show what's possible for people who want
+          to build income, create more freedom and choose where they
+          want to live.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FINAL SIGNUP -->
+
+  <section class="final-cta">
+
+    <h2>Your next chapter could start anywhere.</h2>
+
+    <p>
+      Be among the first to hear about the book, new business ideas
+      <br>
+      and the journey to launch in 2027.
+    </p>
+
+    <form class="signup-form" action="https://formsubmit.co/YOUR_EMAIL_ADDRESS" method="POST">
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email address"
+        aria-label="Your email address"
+        required
+      >
+
+      <input type="hidden" name="_subject" value="New Anywhere Business Launch Signup">
+      <input type="hidden" name="_captcha" value="true">
+
+      <button type="submit">Get Launch Updates&nbsp; →</button>
+
+    </form>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-brand">
+      The Anywhere Business
+    </div>
+
+    <div class="footer-copyright">
+      © 2027 The Anywhere Business. All rights reserved.
+    </div>
+
+  </footer>
+
+</body>
+</html>
