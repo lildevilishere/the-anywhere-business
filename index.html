@@ -61,19 +61,14 @@
       color: white;
       padding: 70px 24px;
       overflow: hidden;
-
-      /* ZOOM-OUT CHANGE:
-         Show the complete photograph instead of cropping it. */
-      background-color: #103447;
       background-image:
         linear-gradient(
           rgba(5, 24, 42, 0.24),
           rgba(5, 24, 42, 0.34)
         ),
         url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2400&q=90');
-      background-position: center center;
-      background-size: contain;
-      background-repeat: no-repeat;
+      background-position: center 52%;
+      background-size: cover;
     }
 
     .hero-content {
@@ -412,8 +407,7 @@
         min-height: 650px;
         height: auto;
         padding: 95px 20px;
-        background-position: center center;
-        background-size: contain;
+        background-position: center 52%;
       }
 
       .coming-soon {
