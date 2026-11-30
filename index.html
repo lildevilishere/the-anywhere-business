@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -399,6 +400,59 @@
       color: #8b929c;
     }
 
+    /* SIGNUP SUCCESS POPUP */
+
+    .signup-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 20, 35, 0.65);
+    }
+
+    .signup-modal.is-visible {
+      display: flex;
+    }
+
+    .signup-modal-content {
+      width: 100%;
+      max-width: 420px;
+      padding: 38px 30px;
+      border-radius: 12px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    }
+
+    .signup-modal-content h2 {
+      margin-bottom: 12px;
+      color: var(--navy);
+      font-family: 'Manrope', sans-serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .signup-modal-content p {
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .signup-modal-content button {
+      border: none;
+      border-radius: 7px;
+      padding: 12px 25px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* RESPONSIVE */
 
     @media (max-width: 760px) {
@@ -562,17 +616,15 @@
         Real People. Real Businesses. Real Income.
       </p>
 
-      <form class="signup-form" action="https://formsubmit.co/YOUR_EMAIL_ADDRESS" method="POST">
+      <form class="signup-form">
         <input
           type="email"
           name="email"
           placeholder="Enter your email address"
           aria-label="Your email address"
+          autocomplete="email"
           required
         >
-
-        <input type="hidden" name="_subject" value="New Anywhere Business Launch Signup">
-        <input type="hidden" name="_captcha" value="true">
 
         <button type="submit">Get Launch Updates&nbsp; →</button>
       </form>
@@ -717,18 +769,16 @@
       and the journey to launch in 2027.
     </p>
 
-    <form class="signup-form" action="https://formsubmit.co/YOUR_EMAIL_ADDRESS" method="POST">
+    <form class="signup-form">
 
       <input
         type="email"
         name="email"
         placeholder="Enter your email address"
         aria-label="Your email address"
+        autocomplete="email"
         required
       >
-
-      <input type="hidden" name="_subject" value="New Anywhere Business Launch Signup">
-      <input type="hidden" name="_captcha" value="true">
 
       <button type="submit">Get Launch Updates&nbsp; →</button>
 
@@ -749,6 +799,105 @@
     </div>
 
   </footer>
+
+  <!-- SIGNUP SUCCESS POPUP -->
+
+  <div
+    class="signup-modal"
+    id="signupSuccess"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="signupSuccessTitle"
+  >
+    <div class="signup-modal-content">
+      <h2 id="signupSuccessTitle">You're on the list!</h2>
+      <p>Thank you for signing up. We'll keep you updated on The Anywhere Business.</p>
+      <button type="button" id="closeSignupModal">Close</button>
+    </div>
+  </div>
+
+  <!-- SIGNUP JAVASCRIPT -->
+
+  <script>
+    const signupForms = document.querySelectorAll(".signup-form");
+    const successModal = document.getElementById("signupSuccess");
+    const closeModalButton = document.getElementById("closeSignupModal");
+
+    function showSignupSuccess() {
+      successModal.classList.add("is-visible");
+      closeModalButton.focus();
+    }
+
+    function closeSignupSuccess() {
+      successModal.classList.remove("is-visible");
+    }
+
+    closeModalButton.addEventListener("click", closeSignupSuccess);
+
+    successModal.addEventListener("click", function(event) {
+      if (event.target === successModal) {
+        closeSignupSuccess();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeSignupSuccess();
+      }
+    });
+
+    signupForms.forEach(function(form) {
+      form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const emailInput = form.querySelector('input[type="email"]');
+        const submitButton = form.querySelector('button[type="submit"]');
+        const email = emailInput.value.trim();
+
+        if (!email) {
+          emailInput.focus();
+          return;
+        }
+
+        const originalButtonText = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        try {
+          const response = await fetch("/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              email: email
+            })
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(
+              result.message || "Your signup could not be completed."
+            );
+          }
+
+          form.reset();
+          showSignupSuccess();
+
+        } catch (error) {
+          alert(
+            error.message ||
+            "Something went wrong. Please try again."
+          );
+        } finally {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonText;
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
