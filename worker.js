@@ -7,6 +7,12 @@ export default {
       "Access-Control-Allow-Headers": "Content-Type",
     };
 
+    // Serve the actual website
+    if (request.method === "GET" || request.method === "HEAD") {
+      return env.ASSETS.fetch(request);
+    }
+
+    // Handle email form preflight
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders });
     }
@@ -41,8 +47,6 @@ export default {
         }),
       });
 
-      const result = await response.json();
-
       if (!response.ok) {
         return Response.json(
           { success: false, message: "Subscription could not be completed." },
@@ -62,4 +66,3 @@ export default {
     }
   },
 };
-
